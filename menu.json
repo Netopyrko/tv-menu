@@ -1,55 +1,6 @@
 {
   "podnik": "Jídelna Zikova",
   "dny": [
-    {"datum": "2026-11-16", "polozky": [
-      {"skupina": "Polévky", "cislo": "A", "nazev": "Krupicová s bramborem", "cena": 35},
-      {"skupina": "Polévky", "cislo": "B", "nazev": "Kuřecí vývar s kapáním", "cena": 26},
-      {"skupina": "Hlavní jídla", "cislo": "A", "nazev": "Vepřová pečeně, smetana, žampiony", "cena": 100},
-      {"skupina": "Hlavní jídla", "cislo": "B1", "nazev": "Kuřecí paličky v medu", "cena": 90},
-      {"skupina": "Hlavní jídla", "cislo": "B2", "nazev": "Vepřové Švej ču žou, rýže", "cena": 90},
-      {"skupina": "Hlavní jídla", "cislo": "C1", "nazev": "Zapečené brambory s rajčaty Caprese", "cena": 115},
-      {"skupina": "Přílohy", "nazev": "Hranolky", "cena": 40},
-      {"skupina": "Přílohy", "nazev": "Těstoviny", "cena": 35},
-      {"skupina": "Přílohy", "nazev": "Grilovaná zelenina", "cena": 35},
-      {"skupina": "Přílohy", "nazev": "Rýže", "cena": 35}
-    ]},
-    {"datum": "2026-11-18", "polozky": [
-      {"skupina": "Polévky", "cislo": "A", "nazev": "Zelná s klobásou", "cena": 35},
-      {"skupina": "Polévky", "cislo": "B", "nazev": "Hovězí vývar s nudlemi", "cena": 26},
-      {"skupina": "Hlavní jídla", "cislo": "A", "nazev": "Řízečky z vepřové panenky", "cena": 100},
-      {"skupina": "Hlavní jídla", "cislo": "B1", "nazev": "Kuřecí stehno, špenát", "cena": 90},
-      {"skupina": "Hlavní jídla", "cislo": "B2", "nazev": "Bolognese špagety", "cena": 125},
-      {"skupina": "Hlavní jídla", "cislo": "C1", "nazev": "Vegetariánské chilli", "cena": 80},
-      {"skupina": "Přílohy", "nazev": "Vařené brambory", "cena": 35},
-      {"skupina": "Přílohy", "nazev": "Zeleninový salát", "cena": 35},
-      {"skupina": "Přílohy", "nazev": "Bramborový knedlík", "cena": 35},
-      {"skupina": "Přílohy", "nazev": "Rýže", "cena": 35}
-    ]},
-    {"datum": "2026-11-19", "polozky": [
-      {"skupina": "Polévky", "cislo": "A", "nazev": "Bramboračka", "cena": 35},
-      {"skupina": "Polévky", "cislo": "B", "nazev": "Cibulová se sýrem", "cena": 26},
-      {"skupina": "Hlavní jídla", "cislo": "A", "nazev": "Pstruh s bylinkovým máslem", "cena": 100},
-      {"skupina": "Hlavní jídla", "cislo": "B1", "nazev": "Svíčková omáčka se sekanou", "cena": 90},
-      {"skupina": "Hlavní jídla", "cislo": "B2", "nazev": "Kuřecí nudličky v BBQ", "cena": 90},
-      {"skupina": "Hlavní jídla", "cislo": "C1", "nazev": "Bulgur se zeleninou sypaný sýrem", "cena": 115},
-      {"skupina": "Přílohy", "nazev": "Vařené brambory", "cena": 35},
-      {"skupina": "Přílohy", "nazev": "Zeleninový salát", "cena": 35},
-      {"skupina": "Přílohy", "nazev": "Houskový knedlík", "cena": 35},
-      {"skupina": "Přílohy", "nazev": "Rýže", "cena": 35}
-    ]},
-    {"datum": "2026-11-20", "polozky": [
-      {"skupina": "Polévky", "cislo": "A", "nazev": "Fazolová s párkem", "cena": 35},
-      {"skupina": "Polévky", "cislo": "B", "nazev": "Kuřecí vývar s kapáním", "cena": 26},
-      {"skupina": "Hlavní jídla", "cislo": "A", "nazev": "Krůtí špíz", "cena": 100},
-      {"skupina": "Hlavní jídla", "cislo": "B1", "nazev": "Irský guláš", "cena": 90},
-      {"skupina": "Hlavní jídla", "cislo": "B2", "nazev": "Rybí prsty", "cena": 90},
-      {"skupina": "Hlavní jídla", "cislo": "C1", "nazev": "Špagety Pomodoro s cizrnou", "cena": 115},
-      {"skupina": "Přílohy", "nazev": "Mačkané brambory", "cena": 35},
-      {"skupina": "Přílohy", "nazev": "Grilovaná zelenina", "cena": 35},
-      {"skupina": "Přílohy", "nazev": "Houskový knedlík", "cena": 35},
-      {"skupina": "Přílohy", "nazev": "Rýže", "cena": 35},
-      {"skupina": "Přílohy", "nazev": "Vařené brambory", "cena": 35}
-    ]},
     {"datum": "2026-11-23", "polozky": [
       {"skupina": "Polévky", "cislo": "A", "nazev": "Pórková", "cena": 35},
       {"skupina": "Polévky", "cislo": "B", "nazev": "Hovězí vývar s vejcem", "cena": 26},
@@ -112,6 +63,68 @@
       {"skupina": "Přílohy", "nazev": "Houskový knedlík", "cena": 35},
       {"skupina": "Přílohy", "nazev": "Vařené brambory", "cena": 35},
       {"skupina": "Přílohy", "nazev": "Rýže", "cena": 35}
+    ]},
+    {"datum": "2026-11-30", "polozky": [
+      {"skupina": "Polévky", "cislo": "A", "nazev": "Zelňačka s uzeninou", "alergeny": "1", "cena": 35},
+      {"skupina": "Polévky", "cislo": "B", "nazev": "Drůbeží vývar s nudlemi", "alergeny": "1, 3, 9", "cena": 26},
+      {"skupina": "Hlavní jídla", "cislo": "A", "nazev": "Vepřová panenka plněná švestkami a slaninou", "alergeny": "1", "cena": 100},
+      {"skupina": "Hlavní jídla", "cislo": "B1", "nazev": "Kuřecí stehno na smetaně", "alergeny": "1, 3, 7", "cena": 90},
+      {"skupina": "Hlavní jídla", "cislo": "B2", "nazev": "Kuřecí Švej ču žou, rýže", "alergeny": "3, 6", "cena": 90},
+      {"skupina": "Hlavní jídla", "cislo": "C1", "nazev": "Mexické fazole, vařené vejce, okurka", "alergeny": "1, 3", "cena": 115},
+      {"skupina": "Přílohy", "nazev": "Hranolky", "cena": 40},
+      {"skupina": "Přílohy", "nazev": "Grilovaná zelenina", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Houskový knedlík", "cena": 35}
+    ]},
+    {"datum": "2026-12-01", "polozky": [
+      {"skupina": "Polévky", "cislo": "A", "nazev": "Čočková z červené čočky", "alergeny": "1", "cena": 35},
+      {"skupina": "Polévky", "cislo": "B", "nazev": "Krupicová s hráškem", "alergeny": "1, 9", "cena": 26},
+      {"skupina": "Hlavní jídla", "cislo": "A", "nazev": "Kuřecí řízek, okurka", "alergeny": "1, 3, 7", "cena": 100},
+      {"skupina": "Hlavní jídla", "cislo": "B1", "nazev": "Štěpánská hovězí pečeně", "alergeny": "1, 3, 7, 10", "cena": 90},
+      {"skupina": "Hlavní jídla", "cislo": "B2", "nazev": "Karbanátek, okurka", "alergeny": "1, 3, 7", "cena": 90},
+      {"skupina": "Hlavní jídla", "cislo": "C1", "nazev": "Pohankové rizoto se zeleninou sypané sýrem, červená řepa", "alergeny": "7", "cena": 115},
+      {"skupina": "Přílohy", "nazev": "Vařené brambory", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Zeleninový salát", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Rýže", "cena": 35}
+    ]},
+    {"datum": "2026-12-02", "polozky": [
+      {"skupina": "Polévky", "cislo": "A", "nazev": "Rajská s rýží", "cena": 35},
+      {"skupina": "Polévky", "cislo": "B", "nazev": "Hovězí vývar s kapáním", "alergeny": "1, 3, 9", "cena": 26},
+      {"skupina": "Hlavní jídla", "cislo": "A+", "nazev": "Losos s citrónovým máslem", "alergeny": "4", "cena": 120},
+      {"skupina": "Hlavní jídla", "cislo": "A", "nazev": "Frankfurtská hovězí pečeně", "alergeny": "1", "cena": 100},
+      {"skupina": "Hlavní jídla", "cislo": "B1", "nazev": "Kuřecí gyros, tzatziki", "alergeny": "1", "cena": 90},
+      {"skupina": "Hlavní jídla", "cislo": "C1", "nazev": "Rýžový nákyp s ovocem", "alergeny": "7", "cena": 115},
+      {"skupina": "Přílohy", "nazev": "Vařené brambory", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Grilovaná zelenina", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Houskový knedlík", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Rýže", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Hranolky", "cena": 40}
+    ]},
+    {"datum": "2026-12-03", "polozky": [
+      {"skupina": "Polévky", "cislo": "A", "nazev": "Zabijačková z jelítek", "alergeny": "1", "cena": 35},
+      {"skupina": "Polévky", "cislo": "B", "nazev": "Kuřecí vývar s rýží", "alergeny": "9", "cena": 26},
+      {"skupina": "Hlavní jídla", "cislo": "A", "nazev": "Kuřecí roláda se švestkami, slaninou a mandlemi", "alergeny": "7", "cena": 100},
+      {"skupina": "Hlavní jídla", "cislo": "B1", "nazev": "Maďarský guláš", "alergeny": "1, 3, 7", "cena": 90},
+      {"skupina": "Hlavní jídla", "cislo": "B2", "nazev": "Smažená Gouda", "alergeny": "1, 3, 7", "cena": 90},
+      {"skupina": "Hlavní jídla", "cislo": "C1", "nazev": "Zapečený květák s cheddarem", "alergeny": "3, 7", "cena": 80},
+      {"skupina": "Přílohy", "nazev": "Jasmínová rýže", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Fazolové lusky se slaninou", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Bramborový knedlík", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Rýže", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Vařené brambory", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Pečené brambory", "cena": 35}
+    ]},
+    {"datum": "2026-12-04", "polozky": [
+      {"skupina": "Polévky", "cislo": "A", "nazev": "Dršťková z hlívy ústřičné", "alergeny": "1", "cena": 35},
+      {"skupina": "Polévky", "cislo": "B", "nazev": "Kuřecí vývar s vejcem", "alergeny": "3, 9", "cena": 26},
+      {"skupina": "Hlavní jídla", "cislo": "A1", "nazev": "Smažená pečeně, dresink", "alergeny": "1, 3, 7", "cena": 100},
+      {"skupina": "Hlavní jídla", "cislo": "A3", "nazev": "Marinovaný kuřecí steak", "alergeny": "10", "cena": 100},
+      {"skupina": "Hlavní jídla", "cislo": "B1", "nazev": "Hovězí na víně", "alergeny": "1, 3, 7", "cena": 90},
+      {"skupina": "Hlavní jídla", "cislo": "C1", "nazev": "Kuskus s grilovanou zeleninou sypaný sýrem, kyselá okurka", "alergeny": "1, 3, 7", "cena": 115},
+      {"skupina": "Přílohy", "nazev": "Vařené brambory", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Zeleninový salát", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Dušená zelenina", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Basmati rýže", "cena": 35},
+      {"skupina": "Přílohy", "nazev": "Bramborový knedlík", "cena": 35}
     ]}
   ]
 }
