@@ -150,6 +150,27 @@
     mix-blend-mode: overlay;
   }
 
+  /* Pod dlaždicí: odkaz na web jídelny s QR kódem (jen v režimu jednoho dne) */
+  .bok { display: flex; flex-direction: column; gap: 24px; }
+  /* rámeček s webem dole, zarovnaný se spodkem lístku */
+  .rezim-dnes .bok { align-self: stretch; }
+  .rezim-dnes .web { margin-top: auto; }
+  .web {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 12px 18px;
+    align-items: center;
+    width: 400px;
+    padding: 14px 16px 16px 14px;
+    background: var(--bila);
+    border: 2px solid var(--cerna);
+  }
+  .rezim-tyden .web { display: none; }
+  .qr { display: block; width: 140px; height: 140px; }
+  .web strong { display: block; font-weight: 800; font-size: 25px; line-height: 1.1; letter-spacing: -.01em; }
+  .web span { display: block; margin-top: 8px; font-size: 20px; line-height: 1.25; color: var(--seda); }
+  .web b { grid-column: 1 / -1; font: 600 26px/1 var(--cisla); letter-spacing: -.01em; }
+
   /* Lístek: bílý panel s černým rámem a černou hlavičkou */
   .listek { background: var(--bila); border: 2px solid var(--cerna); }
   .listek-hlava {
@@ -276,6 +297,8 @@
   // Menší měřítko týdenního pohledu už není z dálky čitelné – pak se ukáže velký jeden den
   var MIN_CITELNE = 0.7;
   var PODNIK = "Jídelna Zikova";
+  // QR kód na web (https://jidelnazikova.cz/?qr – ?qr = návštěvy z QR kódu se na webu počítají zvlášť)
+  var QR_WEB = '<svg class="qr" viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><rect width="33" height="33" fill="#fff"/><path fill="#141414" d="M2 2h7v1h-7zM10 2h3v1h-3zM15 2h3v1h-3zM20 2h3v1h-3zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h2v1h-2zM14 3h2v1h-2zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM12 4h3v1h-3zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM16 5h2v1h-2zM19 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h2v1h-2zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h3v1h-3zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h3v1h-3zM21 7h2v1h-2zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM10 9h1v1h-1zM13 9h1v1h-1zM17 9h3v1h-3zM22 9h1v1h-1zM2 10h1v1h-1zM4 10h2v1h-2zM7 10h3v1h-3zM11 10h2v1h-2zM15 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM27 10h1v1h-1zM29 10h2v1h-2zM2 11h4v1h-4zM12 11h6v1h-6zM19 11h8v1h-8zM30 11h1v1h-1zM2 12h1v1h-1zM7 12h3v1h-3zM14 12h2v1h-2zM18 12h1v1h-1zM20 12h1v1h-1zM22 12h3v1h-3zM28 12h2v1h-2zM6 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h2v1h-2zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM24 13h2v1h-2zM30 13h1v1h-1zM5 14h2v1h-2zM8 14h2v1h-2zM11 14h2v1h-2zM14 14h1v1h-1zM16 14h2v1h-2zM19 14h2v1h-2zM22 14h1v1h-1zM27 14h2v1h-2zM2 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h2v1h-2zM24 15h1v1h-1zM28 15h3v1h-3zM3 16h1v1h-1zM5 16h1v1h-1zM7 16h2v1h-2zM12 16h4v1h-4zM17 16h7v1h-7zM28 16h3v1h-3zM3 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM21 17h6v1h-6zM29 17h1v1h-1zM4 18h3v1h-3zM8 18h1v1h-1zM12 18h1v1h-1zM16 18h3v1h-3zM20 18h4v1h-4zM25 18h3v1h-3zM29 18h1v1h-1zM3 19h2v1h-2zM6 19h1v1h-1zM9 19h1v1h-1zM13 19h2v1h-2zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h3v1h-3zM2 20h1v1h-1zM4 20h1v1h-1zM8 20h4v1h-4zM15 20h4v1h-4zM20 20h1v1h-1zM22 20h2v1h-2zM25 20h2v1h-2zM28 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM9 21h5v1h-5zM15 21h2v1h-2zM19 21h5v1h-5zM25 21h2v1h-2zM28 21h1v1h-1zM3 22h1v1h-1zM5 22h1v1h-1zM8 22h6v1h-6zM15 22h2v1h-2zM18 22h3v1h-3zM22 22h7v1h-7zM10 23h2v1h-2zM17 23h2v1h-2zM22 23h1v1h-1zM26 23h5v1h-5zM2 24h7v1h-7zM10 24h5v1h-5zM16 24h2v1h-2zM21 24h2v1h-2zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM14 25h4v1h-4zM22 25h1v1h-1zM26 25h2v1h-2zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM22 26h5v1h-5zM28 26h1v1h-1zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h2v1h-2zM14 27h2v1h-2zM21 27h3v1h-3zM25 27h3v1h-3zM29 27h1v1h-1zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h3v1h-3zM14 28h3v1h-3zM19 28h5v1h-5zM25 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM16 29h2v1h-2zM19 29h2v1h-2zM22 29h3v1h-3zM27 29h1v1h-1zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM13 30h2v1h-2zM16 30h1v1h-1zM19 30h4v1h-4zM24 30h3v1h-3zM29 30h1v1h-1z"/></svg>';
 
   var url = new URLSearchParams(location.search);
   var NASTAVENI = {
@@ -415,7 +438,16 @@
 
   function vytvorDen(den, stav, stitek) {
     var sekce = el("section", "den" + (stav ? " " + stav : ""));
-    sekce.appendChild(vytvorDlazdici(den.datum, stitek));
+    var bok = el("div", "bok");
+    bok.appendChild(vytvorDlazdici(den.datum, stitek));
+    var web = el("div", "web");
+    web.innerHTML = QR_WEB;
+    var text = el("div");
+    text.appendChild(el("strong", "", "Menu najdete i na webu"));
+    web.appendChild(text);
+    web.appendChild(el("b", "", "jidelnazikova.cz"));
+    bok.appendChild(web);
+    sekce.appendChild(bok);
 
     var listek = el("div", "listek");
     var hlava = el("div", "listek-hlava");
