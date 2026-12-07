@@ -168,6 +168,14 @@
   .alergeny { color: var(--tlumeny); font-size: 0.6em; white-space: nowrap; }
   .cena { font-weight: 700; white-space: nowrap; padding-left: 0.6em; }
 
+  /* jídlo, které během dne došlo (obsluha ho smazala v Harsysu) */
+  .vyprodano .nazev, .vyprodano .oznaceni, .vyprodano .gramaz {
+    color: var(--tlumeny);
+    text-decoration: line-through;
+    text-decoration-thickness: 0.08em;
+  }
+  .vyprodano .cena { color: var(--akcent); font-size: 0.6em; letter-spacing: 0.08em; }
+
   /* Režim „jen dnešek“ – jeden velký blok */
   .rezim-dnes .den { display: block; padding: 0.5em 0.8em; }
   .rezim-dnes .den.dnes { font-size: 1em; }
@@ -323,7 +331,7 @@
   // ---------- Vykreslení ----------
 
   function vytvorPolozku(p) {
-    var li = el("li", "polozka" + (p.typ === "polevka" ? " polevka" : ""));
+    var li = el("li", "polozka" + (p.typ === "polevka" ? " polevka" : "") + (p.vyprodano ? " vyprodano" : ""));
     // Číslo dostane tečku („1.“), textové označení z lístku zůstává beze změny („A1“)
     li.appendChild(el("span", "oznaceni", typeof p.cislo === "number" ? p.cislo + "." : (p.cislo || "")));
     li.appendChild(el("span", "gramaz", p.gramaz || ""));
@@ -335,7 +343,7 @@
       nazev.appendChild(el("span", "alergeny", "(" + alergeny + ")"));
     }
     li.appendChild(nazev);
-    li.appendChild(el("span", "cena", formatCena(p.cena)));
+    li.appendChild(el("span", "cena", p.vyprodano ? "VYPRODÁNO" : formatCena(p.cena)));
     return li;
   }
 
