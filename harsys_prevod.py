@@ -37,6 +37,10 @@ PRAH_HLAVNI = 60                   # cena od 60 Kč = hlavní jídlo
 # Cena hlavního jídla -> písmeno menu (bez přílohy A 100 / A+ 120 / B 90 / C 80,
 # jídlo bez přílohy plná cena A 135 / A+ 155 / B 125 / C 115)
 MENU_PODLE_CENY = {100: "A", 120: "A", 135: "A", 155: "A", 90: "B", 125: "B", 80: "C", 115: "C"}
+# Polévka A 35 Kč, polévka B 26 Kč. Za 26 Kč nic jiného není, takže položka za 26 Kč je polévka,
+# i když ji obsluha přidá na konec seznamu (polévka za 35 Kč se pozná jen podle pořadí).
+POLEVKA_PODLE_CENY = {35: "A", 26: "B"}
+CENA_JEN_POLEVKA = {26}
 # Zkrácení názvů příloh na TV (ostatní názvy přesně podle Harsysu)
 NAZVY_TV = {
     "Smažené hranolky": "Hranolky",
@@ -97,7 +101,7 @@ def oznac_skupiny(polozky):
     for i, p in enumerate(polozky):
         if p["cena"] >= PRAH_HLAVNI:
             skupina = "Hlavní jídla"
-        elif i < prvni_hlavni:
+        elif i < prvni_hlavni or p["cena"] in CENA_JEN_POLEVKA:
             skupina = "Polévky"
         else:
             skupina = "Přílohy"
@@ -106,7 +110,8 @@ def oznac_skupiny(polozky):
 
 
 def klic(p):
-    return (p["skupina"], p["nazev"])
+    # Jen podle názvu – jídlo, které se přesune do jiné skupiny, není vyprodané
+    return p["nazev"]
 
 
 def pridej_vyprodane(nove, stare):
@@ -135,21 +140,26 @@ def pridej_vyprodane(nove, stare):
 
 
 def dopln_oznaceni(polozky):
-    """Polévky A, B…; hlavní jídla seřadit A → B → C a označit (jediné A jen „A“, jinak A1, A2…)."""
+    """Polévky podle ceny A (35) / B (26), víc stejných A1, A2…; hlavní jídla seřadit A → B → C
+    a označit (jediné A jen „A“, jinak A1, A2…). Písmena se počítají i s vyprodanými jídly,
+    takže se zbylým jídlům během dne nemění."""
     polevky = [p for p in polozky if p["skupina"] == "Polévky"]
     hlavni = [p for p in polozky if p["skupina"] == "Hlavní jídla"]
     prilohy = [p for p in polozky if p["skupina"] == "Přílohy"]
-    for n, p in enumerate(polevky):
-        p["cislo"] = chr(ord("A") + n)
-    pismeno = lambda p: MENU_PODLE_CENY.get(p["cena"], "")
-    hlavni.sort(key=lambda p: pismeno(p) or "Z")
-    for pism in "ABC":
-        skupina = [p for p in hlavni if pismeno(p) == pism]
-        for n, p in enumerate(skupina, 1):
-            p["cislo"] = pism if (pism == "A" and len(skupina) == 1) else pism + str(n)
-    for p in hlavni:
-        if not pismeno(p):
-            p.pop("cislo", None)
+
+    def oznac(seznam, podle_ceny, jedine_bez_cisla):
+        pismeno = lambda p: podle_ceny.get(p["cena"], "")
+        seznam.sort(key=lambda p: pismeno(p) or "Z")
+        for pism in sorted(set(podle_ceny.values())):
+            skupina = [p for p in seznam if pismeno(p) == pism]
+            for n, p in enumerate(skupina, 1):
+                p["cislo"] = pism if (pism in jedine_bez_cisla and len(skupina) == 1) else pism + str(n)
+        for p in seznam:
+            if not pismeno(p):
+                p.pop("cislo", None)
+
+    oznac(polevky, POLEVKA_PODLE_CENY, "AB")
+    oznac(hlavni, MENU_PODLE_CENY, "A")
     for p in prilohy:
         p.pop("cislo", None)
     poradi = ("skupina", "cislo", "nazev", "alergeny", "cena", "vyprodano")
